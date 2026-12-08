@@ -1,0 +1,6 @@
+*.csv
+*.pkl
+model_metadata.json
+.ipynb_checkpoints/
+__pycache__/
+.venv/

@@ -1,34 +1,31 @@
-# Relationship Breakup Prediction
+# MindCalm AI — Machine Learning I
 
-Machine Learning I academic project. Predict whether a relationship observed in 2017 continued or ended through breakup/divorce by the 2020 follow-up.
+An educational binary classification project for lower versus higher recorded anxiety scores.
 
-## Run locally
+## Local setup
 
-1. Place `HCMST_2017_2022.csv` in the repository root alongside the notebook. Use the converted CSV supplied in the chat (3,510 rows, 725 columns). Alternatively obtain SPSS public version 2.2 from [Stanford HCMST](https://data.stanford.edu/hcmst2017), convert with pandas and pyreadstat using `pd.read_spss("HCMST 2017 to 2022 small public version 2.2.sav", convert_categoricals=False).to_csv("HCMST_2017_2022.csv", index=False)`.
-2. Install dependencies: `python -m pip install -r requirements.txt`.
-3. Start `jupyter lab`, open `Relationship_Prediction.ipynb` and run all cells.
+1. Extract `enhanced_anxiety_dataset.csv` from the uploaded ZIP and put it in the same folder as `MindCalm.ipynb`.
+2. Install the dependencies: `python -m pip install -r requirements.txt`.
+3. Open the notebook in VS Code, select your Python environment, and run all cells in order.
 
-The raw dataset has not been committed; add your local CSV before running.
+The CSV is not uploaded; use your local copy. No GitHub Actions are configured. The notebook uses a relative filename, not an absolute path.
 
-## Notebook
+## Workflow
 
-- EDA, cohort definition, cleaning, train/validation/test split.
-- Ten raw baseline features selected using training-only mutual information.
-- Logistic Regression, KNN, Decision Tree, Random Forest and SVM.
-- Accuracy, balanced accuracy, precision, recall, F1, ROC-AUC, average precision, confusion matrices and calibration evaluation.
-- Best model chosen on validation average precision; final test evaluation and calibrated model export.
+EDA, cleaning, training-only mutual information feature selection, Top 10 versus 12 features, simple stress/sleep/caffeine interactions, Logistic Regression, KNN, Decision Tree, Random Forest and Gradient Boosting. The best model is selected by validation accuracy before test evaluation. Accuracy, macro precision, recall, F1, ROC-AUC and confusion matrices are computed from the held-out test set.
 
-## Generated files
+## Output files
 
-- cleaned_candidates.csv
-- selected_features.csv
-- validation_model_comparison.csv
-- best_model_test_metrics.csv
-- best_model.pkl (includes preprocessing and calibrated classifier)
-- model_metadata.json (website input fields, category labels and package versions)
+- cleaned_anxiety.csv
+- feature_importance.csv
+- feature_comparison.csv
+- validation_results.csv
+- test_results.csv
+- best_model.pkl — fitted preprocessing and model
+- model_metadata.json — selected features, input ranges, categories, model and scikit-learn version
 
-No training has been executed and no model scores are claimed yet.
+For deployment, use `predict.py` as a minimal example. Use the same package versions as training. Only load a trusted pickle file.
 
-## Data source and limitations
+## Source and limitations
 
-HCMST 2017–2022 public version 2.2, Stanford University. See the [official source, citation and data use agreement](https://data.stanford.edu/hcmst2017). Do not identify respondents, charge for redistributed data, or omit the citation; inform the dataset contact about work using the data. This US observational survey is subject to follow-up attrition and is not a validated personal prediction tool. Use the model for educational demonstration only.
+[Social Anxiety Dataset on Kaggle](https://www.kaggle.com/datasets/natezhang123/social-anxiety-dataset). Data provenance and clinical validity are not established. Scores 1–4 are Lower; 5–10 are Higher. This is a project-defined classification, not a medical diagnosis or future prediction. The same dataset has been explored in preliminary experiments; the local test result is internal, not independent validation. Do not publish personal responses.
